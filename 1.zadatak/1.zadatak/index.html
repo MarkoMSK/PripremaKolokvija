@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function provjeri(){
+            let id = document.getElementById("id").value
+            
+            const httpRequest = new XMLHttpRequest();
+            httpRequest.onreadystatechange =function(){
+                if (httpRequest.readyState == 4){
+                    let response = httpRequest.responseText;
+                    document.getElementById("ispis").innerHTML =
+                        "<div class='w3-container'>Poruka: "+response+"</div>"; 
+                }
+            }
+
+            httpRequest.open("GET", "obrada.php?id="+id);
+
+            httpRequest.send();
+            
+        }
+    </script>
+</head>
+<body>
+    Unesi ID broj: <input type="text" id="id"><br>
+    <input type="button" value="Potvrdi" onclick="provjeri()">
+<div id="ispis"></div>
+</body>
+</html>
